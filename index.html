@@ -9,36 +9,34 @@
 <body>
     <header class="shadow">
         <div class="container-logo">
-            <img src="assets/beuty..jpg", alt="logo de la pagina">
+            <img src= assets/beuty..jpg  alt="logo de la pagina">
         </div>
         <div class="container-titulo">
             <h1>ricky and morty</h1> 
         </div>
         <div>
-            <button id="dark-mode">Dark Mode</button>
+            <button id="dark-mode">Dark Mode</button> 
         </div>
     </header>
     <section id="container-personajes"></section>
-     <button id="load-more">Cargar mas personajes</button>
+    <button id="load-more">Cargar mas personajes</button>
 </body>
 <script>
-
     function renderLoader(){
         const container = document.getElementById('container-personajes')
         const loader = document.createElement('div')
-        loader.setAttribute('id' ,'loader')
+        loader.setAttribute('id','loader')
         loader.innerHTML ='Cargando...'
         container.appendChild(loader)
 
     }
 
-    function removeLoader () {
+    function removeLoader(){
         const loader = document.getElementById('loader')
-        if (loader) {
+        if(loader){
             loader.remove()
         }
     }
-
 
     async function get_personajes(){
         const url='https://rickandmortyapi.com/api/character';
@@ -58,29 +56,32 @@
             container.appendChild(container_personaje)
 
         });
-        renoveLoader()
+        console.log('esto es el contenedor',container)
+        removeLoader()
 
 
     }
+
     get_personajes()
     const btn = document.getElementById("load-more")
     function loadMore(){
-        console.log("Cargar mas personajes");
+        console.log("cargar mas personajes");
     }
-    btn.addEventListener("click", loadMore)
+    btn.addEventListener("click",loadMore)
 
-    const btnDarkMode = document.getElementById("darkmode-toggle");
-    function toggleDarkMode() {
-      const body = document.body;
-      const isDark = body.classList.toggle("darkmode");
-       
-      if(isDark) {
-        btnDarkMode.innerText ="Modo claro";
-      } else{
-        btnDarkMode.innerText ="Modo oscuro";
-      } 
-    }
 
-    btnDarkMode.addEventListener("click", toggleDarkMode);
+    const btnDarkMode = document.getElementById("dark-mode");
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+                btnDarkMode.textContent = "Light Mode";
+            } else {
+                btnDarkMode.textContent = "Dark Mode";
+            }
+        }
+
+        btnDarkMode.addEventListener("click", toggleDarkMode);
 </script>
 </html>
