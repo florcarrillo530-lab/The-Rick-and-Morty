@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="shadow">
+        <div class="container-logo">
+            <img src="E:\Parcial 2\assets\beuty..jpg", alt="logo de la pagina">
+        </div>
+        <div class="container-titulo">
+            <h1>ricky and morty</h1> 
+        </div>
+        <div>
+            <button id="dark-mode">Dark Mode</button>
+        </div>
+    </header>
+    <section id="container-personajes"></section>
+     <button id="load-more">Cargar mas personajes</button>
+</body>
+<script>
+
+    function renderLoader(){
+        const container = document.getElementById('container-personajes')
+        const loader = document.createElement('div')
+        loader.setAttribute('id' ,'loader')
+        loader.innerHTML ='Cargando...'
+        container.appendChild(loader)
+
+    }
+
+    function removeLoader () {
+        const loader = document.getElementById('loader')
+        if (loader) {
+            loader.remove()
+        }
+    }
+
+
+    async function get_personajes(){
+        const url='https://rickandmortyapi.com/api/character';
+        renderLoader()
+        const response = await fetch (url)
+        const data = await response.json()
+        console.log(data)
+        const container = document.getElementById('container-personajes')
+        const personajes = data.results
+        personajes.forEach(element => {
+            console.log(element);
+            const container_personaje =document.createElement('div')
+            container_personaje.classList.add('personaje')
+            const img =document.createElement('img')
+            img.src = element.image
+            container_personaje.appendChild(img)
+            container.appendChild(container_personaje)
+
+        });
+        renoveLoader()
+
+
+    }
+    get_personajes()
+    const btn = document.getElementById("load-more")
+    function loadMore(){
+        console.log("Cargar mas personajes");
+    }
+    btn.addEventListener("click", loadMore)
+
+    const btnDarkMode = document.getElementById("darkmode-toggle");
+    function toggleDarkMode() {
+      const body = document.body;
+      const isDark = body.classList.toggle("darkmode");
+       
+      if(isDark) {
+        btnDarkMode.innerText ="Modo claro";
+      } else{
+        btnDarkMode.innerText ="Modo oscuro";
+      } 
+    }
+
+    btnDarkMode.addEventListener("click", toggleDarkMode);
+</script>
+</html>
